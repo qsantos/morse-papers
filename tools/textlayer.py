@@ -155,8 +155,46 @@ def cover(line, text):
     return sum(k.size for k in s.get_matching_blocks() if k.size >= min(4, len(a))) / len(a)
 
 
-def correct(lines, where, body, floats, log):
+def by_column(spans, lines):
+    """Place of each line (y, x0, x1) in the reading order of a two-column page.
+    Lines that cross the gap between the columns divide the page into bands."""
+    left, right = min(s[1] for s in spans), max(s[2] for s in spans)
+    xs = range(int(left + .35 * (right - left)), int(left + .65 * (right - left)), 4)
+    crossing = [[i for i, s in enumerate(spans)
+                 if s[1] < x < s[2] and sum(len(w) > 2 and w.isalpha() for w in lines[i]) > 1] for x in xs]
+    fewest = min(map(len, crossing))
+    best = [(x, c) for x, c in zip(xs, crossing) if len(c) == fewest]
+    gap, across = best[len(best) // 2]
+    key = lambda i: (2 * sum(spans[a][0] < spans[i][0] - 5 for a in across) + (i in across),
+                     spans[i][1] > gap and i not in across, spans[i][0])
+    return [key(i)[:2] for i in range(len(spans))]
+
+
+def alone(line, texts):
+    """The line corrected by itself, wherever it stands in the texts, or None:
+    for print whose order differs from the transcription."""
+    if line.count('|') == 1 and line[0] != '|' != line[-1]:     # two tables side by side
+        i = line.index('|')
+        a, b = alone(line[:i], texts), alone(line[i + 1:], texts)
+        if a or b:
+            return (a or [''] * i) + [''] + (b or [''] * (len(line) - i - 1))
+    t = ' '.join(line)
+    if len(re.sub(r'\W', '', t)) < 5:
+        return None
+    best = max(texts, key=lambda x: cover(t, x))
+    if cover(t, best) < .6:
+        return None
+    new = correct([line], [(999, 0, '1', '')], best, [], [])[0]
+    f = lambda z: re.sub(r'\s|\0|-$', '', z).translate(FOLD).lower()
+    got = ''.join(w for w in new if w)
+    if difflib.SequenceMatcher(None, f(''.join(line)), f(got), autojunk=False).ratio() < .8:
+        return None
+    return new
+
+
+def correct(lines, where, body, floats, log, place=None, rescue=False):
     """lines: OCR words per line. Returns the same shape: new word or None."""
+    place = place or [0] * len(lines)
     out = [[None] * len(l) for l in lines]
     home = []
     for n, l in enumerate(lines):
@@ -182,18 +220,21 @@ def correct(lines, where, body, floats, log):
         if k == -2:
             for i, h in enumerate(home):
                 if h == k:
-                    log.append(('dropped', ' '.join(lines[i])))
-                    out[i] = [''] * len(lines[i])
+                    out[i] = rescue and alone(lines[i], [body] + floats) or [''] * len(lines[i])
+                    if not any(out[i]):
+                        log.append(('dropped', ' '.join(lines[i])))
             continue
         text = body if k < 0 else floats[k]
         mine = [i for i, h in enumerate(home) if h == k]
-        mine.sort(key=lambda i: where[i][0])
-        row, rows = None, {}
+        mine.sort(key=lambda i: (place[i], where[i][0]))
+        row, rows, at = None, {}, None
         for i in mine:                      # lines at one height, left to right
-            if row is None or where[i][0] - row > 10:
+            if row is None or where[i][0] - row > 10 or place[i] != at:
+                at = place[i]
                 row = where[i][0]
             rows[i] = row
-        mine.sort(key=lambda i: (rows[i], where[i][1]) if where[i][0] >= 190 else (0, where[i][1]))
+        mine.sort(key=lambda i: (place[i], rows[i], where[i][1]) if where[i][0] >= 190 or place[i]
+                  else (place[i], 0, where[i][1]))
         s, span = '', []
         for i in mine:
             for w, x in enumerate(lines[i]):
@@ -248,9 +289,9 @@ def correct(lines, where, body, floats, log):
             new = ''.join(text[slice(*got[n])] for n in ns if got[n])
             f = lambda z: re.sub(r'\s', '', z).translate(FOLD).lower()
             if difflib.SequenceMatcher(None, f(o), f(new), autojunk=False).ratio() < (.5 if len(o) > 9 else .4):
-                log.append(('dropped', ' '.join(lines[i])))
-                for n in ns:
-                    out[i][span[n][1]] = ''
+                out[i] = rescue and alone(lines[i], [body] + floats) or [''] * len(lines[i])
+                if not any(out[i]):
+                    log.append(('dropped', ' '.join(lines[i])))
                 continue
             for n in ns:
                 _, w, p, q, hyph = span[n]
@@ -311,9 +352,46 @@ def boxes(page, img):
 BEFORE = {'24': 'ersichtlichen', '27': 'Nachdem', '57': 'Schema'}
 
 
-def rewrite(content, tsv, page, entry, img, log, dpi=220):
+def reorder(content, sizes, where, place):
+    """The text of a two-column page line by line, one column after the other;
+    tesseract sometimes goes back and forth between them."""
+    words, font = [], ''
+    for m in re.finditer(r'(\S+) (\S+) (\S+) (\S+) (\S+) (\S+) Tm|(/\S+ \S+ Tf)|(\S+) (\S+) Td'
+                         r'|(\S+ Tz \[ <[0-9A-F]*> \] TJ)', content):
+        if m[1]:
+            base, x, y = [float(v) for v in m.groups()[:6]], 0, 0
+        elif m[7]:
+            font = m[7]
+        elif m[8]:
+            x, y = x + float(m[8]), y + float(m[9])
+        else:
+            a, b, c, d, e, f = base
+            words.append(f'{a:g} {b:g} {c:g} {d:g} {a * x + c * y + e:.2f} {b * x + d * y + f:.2f} Tm {font} {m[10]}')
+    assert len(words) == sum(sizes)
+    words = iter(words)
+    lines = [[next(words) for _ in range(n)] for n in sizes]
+    order, row, at = [], 0, None
+    for i in sorted(range(len(lines)), key=lambda i: (place[i], where[i][0])):
+        if place[i] != at or where[i][0] - row > 12:
+            row, at = where[i][0], place[i]
+        order.append((place[i], row, where[i][1], i))
+    return content[:content.index('BT')] + ''.join(
+        'BT 3 Tr ' + '\n'.join(lines[i]) + '\nET\n' for *_, i in sorted(order))
+
+
+def rewrite(content, tsv, page, entry, img, log, dpi=220, columns=1, rescue=False):
     """New content stream for one tesseract page."""
-    lines, where, key, right, old = [], [], None, 0, 0
+    lines, where, spans, key, right, old = [], [], [], None, 0, 0
+    gap = -1
+    if columns == 2:                        # the gap that fewest words cross
+        ws = [(int(c[6]), int(c[6]) + int(c[8])) for c in (r.split('\t') for r in tsv.splitlines()[1:])
+              if c[0] == '5' and c[11].strip()]
+        if ws:
+            a, b = min(w[0] for w in ws), max(w[1] for w in ws)
+            xs = range(int(a + .35 * (b - a)), int(a + .65 * (b - a)), 4)
+            n = [sum(w[0] < x < w[1] for w in ws) for x in xs]
+            low = [x for x, k in zip(xs, n) if k == min(n)]
+            gap = low[len(low) // 2]
     for row in tsv.splitlines()[1:]:
         c = row.split('\t')
         if c[0] == '4':
@@ -326,7 +404,7 @@ def rewrite(content, tsv, page, entry, img, log, dpi=220):
             f0, f1 = FULL_WIDTH.get(page, (0, 0))
             if f0 < mid < f1:
                 s0 = s1 = 0
-            if (tuple(c[2:5]) != key or (page in WIDE_GAPS and x - right > 45)
+            if (tuple(c[2:5]) != key or right <= gap <= x and x - right > 36 or (page in WIDE_GAPS and x - right > 45)
                     or (s0 < mid < s1 and old < sx - 8 <= x)):
                 key = tuple(c[2:5])
                 lines.append([])
@@ -338,11 +416,14 @@ def rewrite(content, tsv, page, entry, img, log, dpi=220):
                 if g0 < top < g1:
                     kind = 'figure'
                 where.append((top, x, c[2], kind))
+                spans.append([top, x, x])
             lines[-1].append(c[11])
             right, old = x + w, x
+            spans[-1][2] = right
     words = [bytes.fromhex(m[2]).decode('utf-16-be').rstrip(' ') for m in TJ.finditer(content)]
     assert words == [w for l in lines for w in l], 'tsv and pdf differ'
-    new = iter([w for l in correct(lines, where, entry[0], entry[1], log) for w in l])
+    place = by_column(spans, lines) if columns == 2 and spans else None
+    new = iter([w for l in correct(lines, where, entry[0], entry[1], log, place, rescue) for w in l])
 
     def put(m):
         old = bytes.fromhex(m[2]).decode('utf-16-be')
@@ -356,6 +437,8 @@ def rewrite(content, tsv, page, entry, img, log, dpi=220):
         tz = float(m[1]) * len(old.rstrip(' ')) / len(w)
         return f'{tz:.3f} Tz [ <{hexa(w + ("" if join else " "))}> ] TJ'
     content = TJ.sub(put, content)
+    if place:
+        content = reorder(content, [len(l) for l in lines], where, place)
 
     extra, k, last = '', 72 / dpi, None
     for x0, y0, x1, y1, w in boxes(page, img):

@@ -8,25 +8,111 @@ transcription. Same requirements as build_pdf.py.
   python3 tools/build_single.py 1928-lipmann
 """
 import os, re, subprocess, sys, tempfile
+from collections import Counter
+import numpy as np
 import pymupdf
 from PIL import Image
+from scipy import ndimage as ndi
 import textlayer
 from textlayer import plain
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DPI = 300
 
-# printed text that the transcription leaves out: running heads, printer's marks
-HEADS = {
-    '1928-lipmann': lambda n: [
-        'Abderhalden, Handbuch der biologischen Arbeitsmethoden. Abt. VI, Teil C/I. 37' if n == 553 else
-        '564 Otto Lipmann: Eignungsprüfungen für Funker' if n == 564 else
-        f'{n} Otto Lipmann' if n % 2 == 0 else f'Eignungsprüfungen für Funker {n}'],
+# paper: language, and the printed text that the transcription leaves out: running
+# heads of left and right pages, and whatever stands instead on the first page or
+# on a page given by number ("%d" = page number)
+PAPERS = {
+    '1919-lipmann': ('deu', {
+        'left': '%d Otto Lipmann.', 'right': 'Die psychische Eignung der Funkentelegraphisten. %d',
+        'first': ['301', 'Zeitschrift für angewandte Psychologie. XV. 20'],
+        **{n: [f'Die psychische Eignung der Funkentelegraphisten. {n}', mark] for n, mark in (
+            (303, '20*'), (317, 'Zeitschrift für angewandte Psychologie. XV. 21'), (319, '21*'),
+            (333, 'Zeitschrift für angewandte Psychologie. XV. 22'), (335, '22*'))}}),
+    '1923-klutke': ('deu', {
+        'left': '%d Klutke, Psychotechnische Eignungsprüfung für Funker',
+        'right': 'Klutke, Psychotechnische Eignungsprüfung für Funker %d',
+        'first': ['PRAKTISCHE PSYCHOLOGIE', '4. JAHRG. JULI 1923 10. HEFT', 'P. P. IV, 10 20']}),
+    '1928-lipmann': ('deu', {
+        'left': '%d Otto Lipmann',
+        'right': 'Eignungsprüfungen für Funker %d',
+        'first': ['Abderhalden, Handbuch der biologischen Arbeitsmethoden. Abt. VI, Teil C/I. 37'],
+        564: ['564 Otto Lipmann: Eignungsprüfungen für Funker']}),
+    '1942-peak': ('eng', {
+        'right': 'AMERICAN PSYCHOLOGICAL ASSOCIATION %d', 'first': []}),
+    '1943-taylor': ('eng', {
+        'left': '%d DONALD W. TAYLOR', 'right': 'LEARNING TELEGRAPHIC CODE %d',
+        'first': ['Vol. 40, No. 7 July, 1943', 'Psychological Bulletin', '461', 'Social Science Library']}),
+    '1943-keller': ('eng', {
+        'left': '%d Fred S. Keller', 'right': 'Studies in International Morse Code %d', 'first': ['407']}),
+    '1931-biegel': ('deu', {
+        'left': '%d Biegel: Eine Eignungsprüfung für Funkentelegraphisten Psychotechn. Zeitschrift',
+        'right': 'Jahrg. 6, Heft 2 Biegel: Eine Eignungsprüfung für Funkentelegraphisten %d',
+        'first': ['Jahrg. 6, Heft 2 Biegel: Eine Eignungsprüfung für Funkentelegraphisten 41'],
+        45: ['Jahrg. 6, Heft 2 Bolt: Das Prüfen und Anlernen von Hollerith-Locherinnen 45']}),
+    '1932-biegel': ('deu', {
+        'left': '%d Biegel: Das Anlernen der Höraufnahme durch Funkentelegraphisten Psychotechn. Zeitschrift',
+        'right': 'Jahrg. 7, Nr. 5 Biegel: Das Anlernen der Höraufnahme durch Funkentelegraphisten %d',
+        'first': ['Jahrg. 7, Nr. 5 Biegel: Das Anlernen der Höraufnahme durch Funkentelegraphisten 147'],
+        148: ['148 Biegel: Das Anlernen der Höraufnahme durch Funkentelegraphisten Psychotechn. Zeitschrift',
+              # the table as printed, with ditto marks
+              'B. Beim normalen Intervall 1 ist die Zeitspanne zwischen den Zeichen 0,14 s ' + ' '.join(
+                  f'» » {n} » » Zeitspanne zwischen den Zeichen {s} s'
+                  for n, s in ((2, '0,33'), (3, '0,52'), (4, '0,71'), (5, '0,90'), (6, '1,09'))),
+              'Intervall 6 Zeichen 0,34 Intervall 1,09 Anzahl Zeichen 42 » 5 » 0,34 » 0,90 » » 48 '
+              '» 4 » 0,34 » 0,71 » » 57 » 3 » 0,34 » 0,52 » » 70 » 2 » 0,34 » 0,33 » » 90 '
+              '» 1 (normal) Zeichen 0,34 Intervall 0,14 Anzahl Zeichen 125',
+              'Verzögerung 4 mal Zeichen 1,36 Intervall 0,56 Anzahl Zeichen 31¼ '
+              'Verzögerung 3 mal Zeichen 1,02 Intervall 0,42 Anzahl Zeichen 41⅔ '
+              'Verzögerung 2 mal Zeichen 0,68 Intervall 0,28 Anzahl Zeichen 62½ '
+              'Verzögerung 4/3 mal Zeichen 0,45 Intervall 0,19 Anzahl Zeichen 93¾ '
+              'Verzögerung keine Zeichen 0,34 Intervall 0,14 Anzahl Zeichen 125'],
+        151: ['Jahrg. 7, Nr. 5 Bücherschau 151']}),
+    '1935-biegel': ('fra', {'left': '%d', 'right': '%d', 'first': ['220']}),
+    '1946-wolfle': ('eng', {
+        'left': '%d TRAINING RADIO OPERATORS', 'right': 'TRAINING MEN TO RECEIVE INTERNATIONAL MORSE CODE %d',
+        'first': ['Office of Scientific Research and Development, National Defense Research Committee, Applied Psychology Panel'],
+        58: ['58'], 59: ['THE NDRC SPEED OF RESPONSE TEST OF CODE APTITUDE 59'], 60: ['60 THE SELECTION OF RADIO CODE OPERATORS'],
+        61: ['THE NDRC SPEED OF RESPONSE TEST OF CODE APTITUDE 61'], 62: ['62 THE SELECTION OF RADIO CODE OPERATORS'],
+        159: ['BIBLIOGRAPHY 159'], 106: ['106'], 119: ['STANDARDIZATION OF CODE SPEEDS 119'],
+        334: ['334 BIBLIOGRAPHY'], 335: ['BIBLIOGRAPHY 335']}),
 }
+TWO_COLUMNS = {'1931-biegel', '1932-biegel', '1946-wolfle'}
+
+
+def specks(ink, size):
+    """ink without spots of fewer pixels than size; a full stop has about 25."""
+    lab, _ = ndi.label(ink, np.ones((3, 3)))
+    return ink & (np.bincount(lab.ravel()) >= size)[lab]
+
+
+def clean(pix):
+    """Black on white, without specks. In a greyscale scan, also without what lies outside the
+    page: dark surroundings, and the edge of the facing page beyond the fold."""
+    g = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.stride)[:, :pix.width].astype(np.float32)
+    if ((g > 2) & (g < 253)).mean() < .25:       # already black and white
+        return Image.fromarray(~specks(g < 128, 13))
+    # brightness of the paper around each point
+    small = ndi.zoom(g, 1 / 8, order=1)
+    paper = ndi.gaussian_filter(ndi.percentile_filter(small, 85, 9), 2)
+    paper = ndi.zoom(paper, (g.shape[0] / small.shape[0], g.shape[1] / small.shape[1]), order=1)
+    # halfway between the paper and the ink, which may be faint
+    g /= paper
+    dark = ndi.gaussian_filter(ndi.minimum_filter(ndi.uniform_filter(g, 3), 41), 20)
+    ink = g < np.where(dark < .8, np.clip((1 + dark) / 2, .74, .88), .74)
+    # the page: the largest bright area, once the print is bridged (strokes are
+    # under 13 pixels wide, the shadow in the fold and the surroundings are not)
+    g *= paper
+    bright = ndi.maximum_filter(g, 13) > .6 * np.percentile(g, 75)
+    lab, _ = ndi.label(ndi.binary_opening(bright, np.ones((9, 9))))
+    page = lab == np.bincount(lab.ravel())[1:].argmax() + 1
+    ink &= ndi.binary_erosion(ndi.binary_fill_holes(page), iterations=16)
+    return Image.fromarray(~specks(ink, 7))
 
 
 def load(md, heads):
-    """{page: (body, [floating pieces])} and the headings as [(level, title, page)]."""
+    """{page: (body, [all floating pieces], [tables and notes])} and the headings as
+    [(level, title, page)]."""
     title = plain(md.split('\n', 1)[0])
     md = md[md.index('\n---\n') + 5:]
     md = re.sub(r'\\([.*])', r'\1', md).replace('&emsp;', ' ')
@@ -37,30 +123,47 @@ def load(md, heads):
         for line in m[0].splitlines()[1:]:
             notes.setdefault(m[1], []).append(plain(line))
         return ''
-    md = re.sub(r'^> \*\*Fußnoten? \(S\. (\d+)\):\*\*\n(?:>.*\n?)*', note, md, flags=re.M)
+    md = re.sub(r'^> \*\*(?:Fußnoten?|Footnotes?) \((?:S|p)\. (\d+)\):\*\*\n(?:>.*\n?)*', note, md, flags=re.M)
     pieces = re.split(r'\[\[p\.(\d+) \| pdf p\.\d+\]\]', md)
     out, toc, prev = {}, [], ''
     for p, t in zip(pieces[1::2], pieces[2::2]):
-        floats = heads(int(p))
-        for m in re.finditer(r'^> \*\[(Fig\. \d+\.)\]\* Beschriftung: (.*?) — \*\[.*$', t, re.M):
-            floats += [m[1]] + [plain(x) for x in m[2].split(' · ')]
-        t = re.sub(r'^> \*\[Fig\..*$', '', t, flags=re.M)
-        rows = re.findall(r'^\|(.*)\|$', t, re.M)
-        if len(rows) > 6:
-            floats.append(plain(' '.join(r for r in rows[2:])))
-            floats += [plain(x) for x in rows[0].split('|')]
-            t = re.sub(r'^\|.*\|$\n?', '', t, flags=re.M)
+        n, tables = int(p), []
+        floats = list(heads.get(n) or ([] if out else heads['first']) or [heads['right' if n % 2 else 'left'] % n])
+        for m in re.finditer(r'^> \*\[(Fig\. \d+\.)\]\* (.*?) — \*\[.*$', t, re.M):
+            caption, _, labels = re.sub('(Beschriftung|Labels): ', '\0', m[2]).partition('\0')
+            floats += [plain(m[1] + ' ' + caption)] + [plain(x) for x in labels.split(' · ') if x]
+        t = re.sub(r'^> \*\[Fig\..*$|^!\[.*$', '', t, flags=re.M)
+
+        def table(m):
+            rows = re.findall(r'^\|(.*)\|$', m[2], re.M)
+            if len(rows) <= 6 and not m[1]:
+                return m[0]             # a line or two of the running text
+            tables.append(plain(' '.join(rows[2:])))
+            tables.extend(plain(x) for x in [m[1] or ''] + rows[0].split('|') if plain(x))
+            return ''
+        t = re.sub(r'^(\W*(?:Table|Tab\.|Tabelle|Zahlentafel) \d+.*(?:\n\n[^|\n#].{0,130})?\n\n)?((?:\|.*\|\n?)+)',
+                   table, t, flags=re.M)
         toc += [(len(m[1]) - 1, plain(m[2]).rstrip('¹²³'), p) for m in re.finditer(r'^(##+) (.*)$', t, re.M)]
         body = plain(t)
-        out[p] = ((prev + ' ' + body).strip(), floats + notes.get(p, []))
+        out[p] = ((prev + ' ' + body).strip(), floats + tables + notes.get(p, []), tables + notes.get(p, []))
         prev = body.split()[-1]
     return title, out, toc
 
 
+def words(s):
+    return re.findall(r'\w+', s)
+
+
+def missing(entry, text):
+    """Words of the transcription that are not in the text of the PDF page."""
+    text = re.sub(r'(\w)-\s*\n\s*(\w)', r'\1\2', text)
+    return list((Counter(words(' '.join([entry[0]] + entry[2]))) - Counter(words(text))).elements())
+
+
 def main():
     paper = os.path.abspath(sys.argv[1])
-    name = os.path.basename(paper)
-    title, pages, toc = load(open(os.path.join(paper, 'transcribed.md')).read(), HEADS[name])
+    lang, heads = PAPERS[os.path.basename(paper)]
+    title, pages, toc = load(open(os.path.join(paper, 'transcribed.md')).read(), heads)
     src = pymupdf.open(os.path.join(paper, 'original.pdf'))
     assert len(src) == len(pages), (len(src), len(pages))
     doc = pymupdf.open()
@@ -68,20 +171,32 @@ def main():
         for i, (p, entry) in enumerate(pages.items()):
             base = os.path.join(work, p)
             pix = src[i].get_pixmap(dpi=DPI, colorspace=pymupdf.csGRAY)
-            img = Image.frombytes('L', (pix.width, pix.height), pix.samples)
-            img.point(lambda v: 255 if v > 127 else 0).convert('1').save(base + '.png', dpi=(DPI, DPI))
-            subprocess.run(['tesseract', base + '.png', base, '--tessdata-dir', os.path.join(HERE, 'tessdata'),
-                            '--dpi', str(DPI), '--psm', '3', '-l', 'deu', 'pdf', 'tsv'], check=True, capture_output=True)
-            with pymupdf.open(base + '.pdf') as one:
-                log = []
+            img = clean(pix)
+            img.save(base + '.png', dpi=(DPI, DPI))
+            best = None
+            for psm in '3', '4':                # 4: if a table was taken for a picture
+                subprocess.run(['tesseract', base + '.png', base, '--tessdata-dir', os.path.join(HERE, 'tessdata'),
+                                '--dpi', str(DPI), '--psm', psm, '-l', lang, 'pdf', 'tsv'], check=True,
+                               capture_output=True, env={**os.environ, 'OMP_THREAD_LIMIT': '1'})
+                one, log = pymupdf.open('pdf', open(base + '.pdf', 'rb').read()), []
                 new = textlayer.rewrite(one[0].read_contents().decode('latin1'), open(base + '.tsv').read(),
-                                        p, entry, img, log, DPI)
+                                        p, entry, img, log, DPI,
+                                        2 if os.path.basename(paper) in TWO_COLUMNS and int(p) else 1,
+                                        rescue=True)
                 one.update_stream(one[0].get_contents()[0], new.encode('latin1'))
-                for kind, text in log:
-                    print(f'p. {p}: {kind}: {text}')
-                doc.insert_pdf(one)
-    first = list(pages)[0]
-    doc.set_page_labels([{'startpage': 0, 'prefix': '', 'style': 'D', 'firstpagenum': int(first)}])
+                lost = len(missing(entry, pymupdf.open('pdf', one.tobytes())[0].get_text()))
+                total = len(words(' '.join([entry[0]] + entry[2])))
+                if best is None or lost < best[0] - .02 * total:
+                    best = lost, one, log
+                if lost <= .03 * total:
+                    break
+            for kind, text in best[2]:
+                print(f'p. {p}: {kind}: {text}')
+            doc.insert_pdf(best[1])
+    nums = [int(p) for p in pages]
+    doc.set_page_labels([{'startpage': i, 'prefix': '', 'style': 'D', 'firstpagenum': n} if n else
+                         {'startpage': i, 'prefix': 'Title', 'style': ''}
+                         for i, n in enumerate(nums) if not i or n != nums[i - 1] + 1 or not n])
     pos = {p: i + 1 for i, p in enumerate(pages)}
     doc.set_toc([[lvl, t, pos[p]] for lvl, t, p in toc])
     m = re.match(r'(.*?) \(\d{4}\) — (.*)', title)

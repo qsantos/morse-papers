@@ -27,6 +27,18 @@ MATH = {
         '$display("Speed" = (10 dot 60)/(l dot t) "char/min")$',
     'AM = (Σⁿᵢ₌₁ wᵢ) / n ;  (wᵢ = measured values of the individual elements)':
         '$display("AM" = (sum_(i=1)^n w_i)/n) quad (w_i = "measured values of the individual elements")$',
+    '`ρ = 1 − 6 Σ(x − y)² / (N (N² − 1))`':
+        '$rho = 1 - (6 sum (x - y)^2)/(N (N^2 - 1))$',
+    '`Iz = (i/2 + k + l + ··· + n) · 100 / N`':
+        '$display("Iz" = ((i/2 + k + l + dots.c + n) dot 100)/N)$',
+    '`ρ = 1 − 6 · (71²/100²) Σ (x′ − y′)² / (71 (71² − 1))`':
+        "$display(rho = 1 - (6 dot 71^2/100^2 sum (x' - y')^2)/(71 (71^2 - 1)))$",
+    '`= 1 − Σ (x′ − y′)² / 118310.`':
+        "$display(= 1 - (sum (x' - y')^2)/118310.)$",
+    '`wF = (0.706/√N) (1 − ρ²)`':
+        '$"wF" = 0.706/sqrt(N) (1 - rho^2)$',
+    '`(3360 − 2055) / (2 · 2730)`':
+        '$(3360 - 2055)/(2 dot 2730)$',
     'mean variation: MV = (Σⁿᵢ₌₁ [AM — Wᵢ]) / n':
         '$"mean variation:" display("MV" = (sum_(i=1)^n ["AM" - W_i])/n)$',
 }
@@ -101,6 +113,8 @@ class Paper:
             elif m['c'] and not m['c'].strip('·— '):
                 parts = re.split(' +', m['c'])
                 out.append('#box({' + ' + h(1em) + '.join(f'morse("{x}")' for x in parts) + '})')
+            elif m[0] in MATH:
+                out.append(MATH[m[0]])
             elif m['c']:
                 out.append('#raw("%s")' % m['c'].replace(' ', '\u00a0'))
             elif m['s']:
@@ -163,18 +177,19 @@ class Paper:
         rows = [r for r in rows if not all(re.fullmatch(r':?-+:?', c) for c in r)]
         n = len(rows[0])
         widths = [max(len(r[i]) for r in rows) for i in range(n)]
-        cols = ', '.join('1fr' if max(widths) > 30 else 'auto' for _ in range(n))
+        cols = ', '.join('1fr' if max(widths) > 30 and w > 12 else 'auto' for w in widths)
         if not any(rows[0]):                  # no heading
             cells = ', '.join(f'[{self.inline(c)}]' for r in rows[1:] for c in r)
             return (f'#align(center, block(above: 1em, below: 1em, table(columns: {n}, align: left, '
                     f'stroke: none, inset: (x: 7pt, y: 3.2pt), {cells})))')
-        size, dx, dy, keep = '9.2pt', 7, 3.2, ''
+        size, dx, dy, keep = '9.2pt', 7, 3.2, ', breakable: false' if len(rows) < 12 else ''
         if n >= 6:                            # wide table: share the width by the longest word
             size, dx, dy, keep = '7.6pt', 4, 2.6, ', breakable: false'
-            cols = ', '.join(f'{max(6, *(len(w) for r in rows for w in r[i].split()))}fr' for i in range(n))
+            cols = ', '.join(f'{max(6 if n < 12 else 4, widths[i] / 2.5 if not i else 0, *(len(w) for r in rows for w in r[i].split()))}fr'
+                             for i in range(n))
         return (f'#align(center, block(above: 1em, below: 1em{keep}, {{ set par(justify: false); set text(size: {size}); '
                 f'table(columns: ({cols}), align: left, stroke: none, inset: (x: {dx}pt, y: {dy}pt), table.hline(), '
-                f'table.header({", ".join(f"[*{self.inline(c)}*]" for c in rows[0])}), table.hline(stroke: 0.5pt), '
+                f'table.header({", ".join(f"[*{self.inline(c)}*]" if c else "[]" for c in rows[0])}), table.hline(stroke: 0.5pt), '
                 + ', '.join(f'[{self.inline(c)}]' for r in rows[1:] for c in r) + ', table.hline()) }))')
 
     def quote(self, lines):

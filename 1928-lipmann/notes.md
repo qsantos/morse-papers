@@ -23,16 +23,17 @@
 | 553, *Anmerkung* | Manusskript | Manuskript |
 | 553, *Anmerkung* | methologischem | methodologischem (or *methodischem*) |
 | 554, no. 4 | zusammensetzendes Teilzeichen | zusammensetzenden Teilzeichen |
-| 558, the five characters | · · — labelled *v* | · · · —. Lipmann's 1919 article ([p. 320](https://archive.org/details/zeitschrift-fur-angewandte-psychologie-15.1919)) prints the same five letters with the right sign, and says that *u* was dropped because it was too often confused with *k* or *v* |
+| 558, the five characters | · · — labelled *v* | · · · —. Lipmann's 1919 article ([p. 320](../1919-lipmann/transcribed.md)) prints the same five letters with the right sign, and says that *u* was dropped because it was too often confused with *k* or *v* |
 | 559, last lines | ein **Strich** und eine Pause … 0·07 Sekunden | ein **Punkt** und eine Pause |
 
-The last one, on p. 559, changes the meaning: as printed, a dash would last 0.07 s and also four times as long. Page 554 (dot about 0.07 s, dash about 0.27 s) settles it. The translation says "dot" and has a note there, and another on p. 558.
+The last one, on p. 559, changes the meaning: as printed, a dash would last 0.07 s and also four times as long. Page 554 (dot about 0.07 s, dash about 0.27 s) settles it. The slip dates from 1919 (p. 324 there). The translation says "dot" and has a note there, and another on p. 558.
 
 ## Uncertain readings and oddities
 
 - **p. 558, *dĕdā́dĕ*:** the marks over the two *e*'s are worn. The second is a breve (short); the first is smudged and could be taken for a macron, but is read as a breve because it stands for the same short sound. The macron and the stress accent on the *a* are clear.
 - **p. 557, "9 0 1 8 7 2 3 6 5 4":** the digits are evenly spaced in print and are transcribed so. Taken in pairs they are the multiples of nine 90, 18, 72, 36, 54, so two-digit groups may have been meant.
 - **Figs. 64 and 67:** the hand lettering is partly broken. *Kontaktfeder*, *Sirene* and *Perioden* are confirmed by the running text or the context. The small marks before *Tourenzahl*, *Tonhöhe* and *Lautstärke* are read as "=". Fig. 67 has both *Kupplung* (of the axles) and *Kopplung* (electrical), as printed.
+- **Fig. 66** is the circuit that the 1919 article *recommends* (Fig. 4 there), not the one used in the experiments (Fig. 3 there).
 - **Fig. 69:** the sums 1100, 1650, 3850 and 4400 are blurred; they are confirmed by the even steps of 550 and by the text (4400 = average 80).
 - **Dash length:** 0.27 s (p. 554) and "four times as long" as 0.07 s (p. 560) agree only roughly (0.28 s). Both differ from the international standard of three dots, which Koch uses.
 - **p. 563, "Punktzahlen oder Prozentzahlen":** perhaps meant as *Prozentzensuren*, the term used just before; kept as printed and not marked.
