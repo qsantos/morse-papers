@@ -20,6 +20,7 @@ The eight works of the first shortlist are all in the collection now, and three 
 | Morsh, Stannard & Graham 1948 (Canadian; no death dates found) | free if expired in Canada | **probably protected until the end of 2043** *(inference)*; hosted on the owner's decision |
 | Westerman & Ramsey 1990 (written by Army Research Institute staff) | free *(inference)* | public domain, US government work |
 | Keller 1945; Keller, Christo & Schoenfeld 1946 | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
+| Seward 1943 (d. 1985), Spragg 1943 | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
 | Vader 1949 (Dutch; no dates found; the issue says "Nadruk verboden") | unknown | unknown |
 
 ## The rules used

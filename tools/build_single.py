@@ -77,6 +77,10 @@ PAPERS = {
         'first': ['130']}),
     '1990-westerman': ('eng', {'first': [], **{p: [str(p)] for p in (
         'i', 'iii', 'v', 1, 2, 3, 4, 5, 7, 'A-1', 'A-2', 'B-1', 'C-1')}}),
+    '1943-seward': ('eng', {
+        'left': '%d JOHN P. SEWARD', 'right': 'EXPERIMENTAL COMPARISON OF CODE-LEARNING METHODS %d', 'first': ['115']}),
+    '1943-spragg': ('eng', {
+        'left': '%d S. D. S. SPRAGG', 'right': 'MORSE CODE ALPHABET CHARACTERS %d', 'first': ['108']}),
     '1945-keller': ('eng', {
         'left': '%d Fred S. Keller', 'right': 'Studies in International Morse Code: 4 %d', 'first': ['161']}),
     '1946-keller-christo': ('eng', {
@@ -220,7 +224,11 @@ def main():
                          for i, n in enumerate(nums)
                          if not i or not isinstance(n, int) or not n or nums[i - 1] != n - 1])
     pos = {p: i + 1 for i, p in enumerate(pages)}
-    doc.set_toc([[lvl, t, pos[p]] for lvl, t, p in toc])
+    level, rows = 0, []
+    for lvl, t, p in toc:               # a heading may skip a level in print
+        level = min(lvl, level + 1)
+        rows.append([level, t, pos[p]])
+    doc.set_toc(rows)
     m = re.match(r'(.*?) \(\d{4}\) — (.*)', title)
     doc.set_metadata({'title': m[2], 'author': m[1]})
     out = os.path.join(paper, 'transcribed.pdf')
