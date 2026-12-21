@@ -23,6 +23,32 @@ DPI = 300
 # heads of left and right pages, and whatever stands instead on the first page or
 # on a page given by number ("%d" = page number)
 PAPERS = {
+    '1910-swift': ('eng', {
+        'left': '%d EDGAR JAMES SWIFT.', 'right': 'LEARNING TO TELEGRAPH. %d',
+        'first': ['Vol. VII. No. 5.', 'May 15, 1910.', 'THE', 'PSYCHOLOGICAL BULLETIN', '149']}),
+    '1919-thurstone': ('eng', {
+        'left': '%d THURSTONE', 'right': 'MENTAL TESTS FOR PROSPECTIVE TELEGRAPHERS %d', 'first': ['110']}),
+    '1919-thurstone-2': ('eng', {
+        'left': '%d TWENTY-SEVENTH ANNUAL MEETING OF THE', 'right': 'AMERICAN PSYCHOLOGICAL ASSOCIATION %d',
+        'first': ['58 TWENTY-SEVENTH ANNUAL MEETING OF THE']}),
+    '1930-lahy': ('fra', {'first': [], **{
+        110: ['110 REVUE DE LA SCIENCE DU TRAVAIL'], 400: ['400'], 24: ['24'],
+        **{p: ['LAHY. — VALEUR PROFESSIONNELLE ET PSYCHOTECHNIQUE %d' % p] for p in range(401, 410, 2)},
+        **{p: ['%d REVUE DE LA SCIENCE DU TRAVAIL' % p] for p in range(402, 411, 2)},
+        **{p: ["LA VALIDITÉ DES TESTS EXPRIMÉE EN « POURCENT » D'ÉCHECS %d" % p] for p in range(25, 32, 2)},
+        **{p: ['%d LE TRAVAIL HUMAIN' % p] for p in range(26, 31, 2)}}}),
+    '1938-sk': ('fra', {
+        'left': '%d LE TRAVAIL HUMAIN', 'right': 'ANALYSES BIBLIOGRAPHIQUES %d', 'first': ['366 LE TRAVAIL HUMAIN']}),
+    '1947-morsh-i': ('eng', {
+        'left': '%d JOSEPH E. MORSH AND A. F. B. STANNARD [Vol. 1, No. 1', 'right': '1947] INTERNATIONAL MORSE CODE %d', 'first': ['34 JOSEPH E. MORSH AND A. F. B. STANNARD [Vol. 1, No. 1']}),
+    '1947-morsh-ii': ('eng', {
+        'left': '%d JOSEPH E. MORSH AND A. F. B. STANNARD [Vol. 1, No. 2', 'right': '1947] STUDIES IN INTERNATIONAL MORSE CODE %d', 'first': ['67']}),
+    '1947-morsh-iii': ('eng', {
+        'left': '%d JOSEPH E. MORSH AND A. F. B. STANNARD [Vol. 1, No. 3', 'right': '1947] STUDIES IN INTERNATIONAL MORSE CODE %d', 'first': ['141']}),
+    '1947-morsh-iv': ('eng', {
+        'left': '%d JOSEPH E. MORSH AND A. F. B. STANNARD [Vol. 1, No. 4', 'right': '1947] "CODENT"—SIGNAL TRAINING SELECTION TEST %d', 'first': ['205']}),
+    '1948-morsh-vi': ('eng', {
+        'left': '%d JOSEPH E. MORSH AND A. F. B. STANNARD [Vol. 2, No. 2', 'right': '1948] STUDIES IN INTERNATIONAL MORSE CODE %d', 'first': ['62']}),
     '1919-lipmann': ('deu', {
         'left': '%d Otto Lipmann.', 'right': 'Die psychische Eignung der Funkentelegraphisten. %d',
         'first': ['301', 'Zeitschrift für angewandte Psychologie. XV. 20'],
@@ -85,6 +111,12 @@ PAPERS = {
         'left': '%d JOHN P. SEWARD', 'right': 'EXPERIMENTAL COMPARISON OF CODE-LEARNING METHODS %d', 'first': ['115']}),
     '1943-spragg': ('eng', {
         'left': '%d S. D. S. SPRAGG', 'right': 'MORSE CODE ALPHABET CHARACTERS %d', 'first': ['108']}),
+    '1943-keller-taubman': ('eng', {
+        'left': '%d Fred S. Keller and Robert E. Taubman',
+        'right': 'Studies in International Morse Code. 2 %d', 'first': ['504']}),
+    '1944-keller-schoenfeld': ('eng', {
+        'left': '%d F. S. Keller and W. N. Schoenfeld',
+        'right': 'Studies in International Morse Code %d', 'first': ['254']}),
     '1945-keller': ('eng', {
         'left': '%d Fred S. Keller', 'right': 'Studies in International Morse Code: 4 %d', 'first': ['161']}),
     '1946-keller-christo': ('eng', {
