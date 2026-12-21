@@ -22,6 +22,7 @@ The eight works of the first shortlist are all in the collection now, and three 
 | Reed & Zinszer 1943 | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
 | Morsh, Stannard & Graham 1948 (Canadian; no death dates found) | free if expired in Canada | **probably protected until the end of 2043** *(inference)*; hosted on the owner's decision |
 | Morsh & Stannard 1947 (I–IV), 1948 (VI) | as for part V | **probably protected until the end of 2042 (I–IV) and 2043 (VI)** *(inference)*; hosted on the owner's decision |
+| Helme & Dubuisson 1962, Rankin 1983 (US Army and Navy staff) | free *(inference)* | public domain, US government works |
 | Westerman & Ramsey 1990 (written by Army Research Institute staff) | free *(inference)* | public domain, US government work |
 | Keller & Taubman 1943, Keller & Schoenfeld 1944 (Keller d. 1996, Schoenfeld d. 1996) | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
 | Keller 1945; Keller, Christo & Schoenfeld 1946 | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |

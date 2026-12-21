@@ -113,6 +113,10 @@ PAPERS = {
     '1943-reed': ('eng', {
         'left': '%d HOMER B. REED AND HARVEY A. ZINSZER', 'right': 'THE OCCURRENCE OF PLATEAUS IN TELEGRAPHY %d',
         'first': ['130']}),
+    '1962-helme': ('eng', {'first': [], 'sideways': {'3': 90}, **{p: ['- %d -' % p] for p in range(2, 21)}}),
+    '1983-rankin': ('eng', {'first': [], 1: ['Technical Memorandum 83-6'],
+                            'distribution list': ['Technical Memorandum 83-6'],
+                            **{p: ['Technical Memorandum 83-6', str(p)] for p in range(3, 14)}}),
     '1990-westerman': ('eng', {'first': [], **{p: [str(p)] for p in (
         'i', 'iii', 'v', 1, 2, 3, 4, 5, 7, 'A-1', 'A-2', 'B-1', 'C-1')}}),
     '1943-seward': ('eng', {
