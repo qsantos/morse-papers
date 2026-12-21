@@ -74,6 +74,19 @@ A second search, for practical studies of learning Morse. None compares Koch wit
 - **Abstracts only (ERIC):** Baldwin & Johnson 1967, a self-paced Air Force radio course, 16% less time; Goffard, Polden & Ward 1970, a revised Army radio operator course.
 - **Not found online:** L. J. West, *Review of Research on Morse Code Learning*, AFPTRC-TN-55-52, 1955 (probably the best guide to postwar Air Force work); Goffard 1958 and 1960 (HumRRO); Rulon & Brooks 1960, "A comparison of two methods of teaching Morse code" (Navy); Allan 1958, *Brit. J. Psych.* 49, pp. 59–64. DTIC's own site was down during the search.
 
+### Other languages, searched on 21 December 2026
+
+No study in another language was found that tests a teaching method on learners. What there is:
+
+- **S. K., review of Koch 1936**, *Le Travail humain* 6 (1938), no. 3, pp. 366–367, French, one page. Summarises Koch without criticism. [Free at the Cnum](https://cnum.cnam.fr/redir?GLP1068.23). "S. K." is perhaps S. Korngold, Lahy's co-author *(inference)*; rights unknown.
+- **淡路圓治郎 (Awaji Enjirō) and 吉田博 (Yoshida Hiroshi), summary of Koch 1936**, *Bulletin of the Aeronautical Research Institute, Tokyo Imperial University* no. 145 (September 1936), pp. 578–582, Japanese, 5 pages, with Koch's learning curves. [Free scan](https://jaxa.repo.nii.ac.jp/records/36414). Awaji died in 1979: protected in Japan until the end of 2049 *(inference)*.
+- **Awaji Enjirō, "Effect of length and distribution of rest periods on the efficiency of telegraphic operations"**, *Japanese Journal of Psychology* 1 (1923), pp. 218–268, and 2 (1924), pp. 293–337, Japanese, about 95 pages. 12 skilled operators at the Tokyo Central Telegraph Office under different rest schedules: fatigue at work, not learning. [Free](https://doi.org/10.4992/jjpsy1919.T1.218). US: free (before 1931); Japan: as above.
+- **J.-M. Lahy, French navy selection:** "La valeur professionnelle des travailleurs", *Revue de la science du travail* 2 (1930), no. 3, pp. 399 ff.: 150 trainees on a 5-month course; a test of telling dots from dashes predicted end-of-course results (0.85). Also the conference report in no. 1 of the same volume (failures down from 30–45% to 10%) and "Sur la validité des tests exprimée en pourcent d'échecs", *Le Travail humain* 1 (1933). [Cnum](https://cnum.cnam.fr/redir?GLP174.7), [Cnum](https://cnum.cnam.fr/redir?GLP174.5). Lahy died in 1943: free in the EU; US free *(inference)*.
+- **L. Vader, "Telegrafistenopleiding in nieuwe banen"**, *Militaire Spectator* 1949, no. 2, pp. 95–101, Dutch: the Dutch army adopts the US method, characters always at 18 wpm with only the gaps varied; receiving 2 × 45 minutes a day for 6 weeks, then 1 × 45 minutes "because of the strain". No results. [Free](https://militairespectator.nl/sites/default/files/bestanden/uitgaven/MS%201949-02.pdf).
+- **M. V. Makarenko 2001**, *Fiziolohichnyi Zhurnal* 47, no. 5, pp. 97–108, Ukrainian: Soviet-era selection of 146 trainee operators by a nervous-system test; very clean results, methods not given. [Free PDF](https://fz.kiev.ua/journals/2001_V.47/). Protected.
+- **M. A. Yurovskaya 1928**, on the fatigue of telegraphists, Russian; known only from a French abstract in *Revue de la science du travail* 1 (1929), pp. 301–302.
+- **Soviet manuals:** V. F. Kirpichenkov, *Методика обучения радиотелеграфистов*, Voenizdat, 1965 ([DjVu](https://www.radioscanner.ru/files/other/file17524/), not read); Kaufman 1957 and Borisenko 1971, catalogue entries only.
+
 ## The existing reading list (`bibliography.md`)
 
 - **1943 entries:** Taylor (review), Keller I–III and Spragg are free to redistribute in the US; links to free scans are above. The list gives only paywalled pages. The *American Journal of Psychology* article is not free.
@@ -98,10 +111,10 @@ A second search, for practical studies of learning Morse. None compares Koch wit
 
 ## Searched for and not found
 
-- **Reviews of Koch's thesis in German**, or anything else by him. The searchable journal volumes on archive.org mostly stop in the 1920s, so this is weak evidence. Direct responses found are all American: Peak, Taylor, Seward.
+- **Reviews of Koch's thesis in German**, or anything else by him. The searchable journal volumes on archive.org mostly stop in the 1920s, so this is weak evidence. Responses found: Peak, Taylor and Seward in the US, and two summaries abroad (see below).
 - **Postwar German or other European tests of Koch's method.** Two web searches and a few in archive.org's full text turned up nothing.
 - **The OSRD reports behind Wolfle 1946**, above all the final reports of Project N-107 (OSRD 4124, 1944) and SC-88 (OSRD 5379, 1945). Sold on microfilm in 1946 by the Commerce Department. No online scan found; HathiTrust blocked my searches, so check it by hand. The Library of Congress is said to hold a large OSRD collection (*second-hand*).
 - **TM 11-459, August 1945 edition**, the first with the code-voice method.
 - **Tulloss**, *The Learning Curve*, Harvard thesis, 1918, on students of telegraphy and typewriting: catalogue entry only.
-- **J. M. Lahy's work for the French navy** (from 1927), which cut failures among trainee operators. Known only from a search summary of a Cairn article that refused access. He died in 1943, so his texts are free in the EU; *Revue de la science du travail* and *Le Travail humain* are the places to look.
-- **Russian, Italian and Dutch studies.** A few searches each, nothing relevant. Bernard Lahy says operators were tested in the USSR in 1934, so Soviet work exists. Fujimoto 1936 (Japanese, on sending) is cited by Taylor, who had not seen it either.
+- **J. M. Lahy's work for the French navy:** found since, see "Other languages" below.
+- **Russian, Chinese and Japanese training studies.** Searched on 21 December 2026 (see "Other languages" below). Soviet military-school literature and CNKI are mostly offline, so "not found" means little there. Fujimoto 1936 (Japanese, 2 operators sending with a silent key) was not found online.
