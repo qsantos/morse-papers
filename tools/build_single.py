@@ -77,6 +77,12 @@ PAPERS = {
         'first': ['130']}),
     '1990-westerman': ('eng', {'first': [], **{p: [str(p)] for p in (
         'i', 'iii', 'v', 1, 2, 3, 4, 5, 7, 'A-1', 'A-2', 'B-1', 'C-1')}}),
+    '1945-keller': ('eng', {
+        'left': '%d Fred S. Keller', 'right': 'Studies in International Morse Code: 4 %d', 'first': ['161']}),
+    '1946-keller-christo': ('eng', {
+        'left': '%d F. S. Keller, I. J. Christo, and W. N. Schoenfeld',
+        'right': 'Studies in International Morse Code %d', 'first': ['265']}),
+    '1949-vader': ('nld', {'left': '%d', 'right': '%d', 'first': ['94'], 'ink': .6}),
     '1946-wolfle': ('eng', {
         'left': '%d TRAINING RADIO OPERATORS', 'right': 'TRAINING MEN TO RECEIVE INTERNATIONAL MORSE CODE %d',
         'first': ['Office of Scientific Research and Development, National Defense Research Committee, Applied Psychology Panel'],
@@ -94,7 +100,7 @@ def specks(ink, size):
     return ink & (np.bincount(lab.ravel()) >= size)[lab]
 
 
-def clean(pix):
+def clean(pix, level=.74):
     """Black on white, without specks. In a greyscale scan, also without what lies outside the
     page: dark surroundings, and the edge of the facing page beyond the fold."""
     g = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.stride)[:, :pix.width].astype(np.float32)
@@ -107,7 +113,7 @@ def clean(pix):
     # halfway between the paper and the ink, which may be faint
     g /= paper
     dark = ndi.gaussian_filter(ndi.minimum_filter(ndi.uniform_filter(g, 3), 41), 20)
-    ink = g < np.where(dark < .8, np.clip((1 + dark) / 2, .74, .88), .74)
+    ink = g < np.where(dark < .8, np.clip((1 + dark) / 2, level, .88), level)
     # the page: the largest bright area, once the print is bridged (strokes are
     # under 13 pixels wide, the shadow in the fold and the surroundings are not)
     g *= paper
@@ -186,7 +192,7 @@ def main():
         for i, (p, entry) in enumerate(pages.items()):
             base = os.path.join(work, p)
             pix = src[i].get_pixmap(dpi=DPI, colorspace=pymupdf.csGRAY)
-            img = clean(pix)
+            img = clean(pix, heads.get('ink', .74))
             img.save(base + '.png', dpi=(DPI, DPI))
             best = None
             for psm in '3', '4':                # 4: if a table was taken for a picture
