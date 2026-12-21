@@ -318,7 +318,7 @@ def hexa(s):
 
 def boxes(page, img):
     """[(x0, y0, x1, y1, text)] in pixels, for print tesseract cannot read."""
-    if page in ('56', '57'):
+    if page in GRID:
         rows = grid(page)
         a = np.asarray(img) < 140
         top, bot, x0, x1 = (280, 1850, 180, 1170) if page == '56' else (305, 868, 340, 1040)
@@ -350,6 +350,13 @@ def boxes(page, img):
 
 
 BEFORE = {'24': 'ersichtlichen', '27': 'Nachdem', '57': 'Schema'}
+
+
+def only_koch(koch):
+    """The page fixes above are for Koch's dissertation; other papers have the same page numbers."""
+    global SPLIT, WIDE_GAPS, GRID, FULL_WIDTH, BEFORE
+    if not koch:
+        SPLIT, WIDE_GAPS, GRID, FULL_WIDTH, BEFORE = {}, set(), {}, {}, {}
 
 
 def reorder(content, sizes, where, place):

@@ -26,6 +26,14 @@ PAPERS = {
     '1910-swift': ('eng', {
         'left': '%d EDGAR JAMES SWIFT.', 'right': 'LEARNING TO TELEGRAPH. %d',
         'first': ['Vol. VII. No. 5.', 'May 15, 1910.', 'THE', 'PSYCHOLOGICAL BULLETIN', '149']}),
+    '1918-thurstone': ('eng', {
+        'left': '%d L. L. THURSTONE', 'right': 'VARIABILITY IN LEARNING %d', 'first': ['210']}),
+    '1897-bryan': ('eng', {
+        'left': '%d WILLIAM L. BRYAN AND NOBLE HARTER.', 'right': 'STUDIES IN THE TELEGRAPHIC LANGUAGE. %d',
+        'first': ['27'], 48: ['48 WILLIAM L. BRYAN AND NOBLE HARTER,'], 'sideways': {'40': 90, '41': 90}}),
+    '1899-bryan': ('eng', {
+        'left': '%d WILLIAM L. BRYAN AND NOBLE HARTER.', 'right': 'THE TELEGRAPHIC LANGUAGE. %d',
+        'first': ['VOL. VI. No. 4. JULY, 1899.', 'THE PSYCHOLOGICAL REVIEW.', '345']}),
     '1919-thurstone': ('eng', {
         'left': '%d THURSTONE', 'right': 'MENTAL TESTS FOR PROSPECTIVE TELEGRAPHERS %d', 'first': ['110']}),
     '1919-thurstone-2': ('eng', {
@@ -150,6 +158,7 @@ def clean(pix, level=.74):
     small = ndi.zoom(g, 1 / 8, order=1)
     paper = ndi.gaussian_filter(ndi.percentile_filter(small, 85, 9), 2)
     paper = ndi.zoom(paper, (g.shape[0] / small.shape[0], g.shape[1] / small.shape[1]), order=1)
+    paper = np.maximum(paper, 1)         # black surroundings
     # halfway between the paper and the ink, which may be faint
     g /= paper
     dark = ndi.gaussian_filter(ndi.minimum_filter(ndi.uniform_filter(g, 3), 41), 20)
@@ -228,6 +237,7 @@ def missing(entry, text):
 def main():
     paper = os.path.abspath(sys.argv[1])
     lang, heads = PAPERS[os.path.basename(paper)]
+    textlayer.only_koch(os.path.basename(paper) == '1936-koch')
     title, pages, toc = load(open(os.path.join(paper, 'transcribed.md')).read(), heads)
     src = pymupdf.open(os.path.join(paper, 'original.pdf'))
     assert len(src) == len(pages), (len(src), len(pages))
@@ -237,6 +247,9 @@ def main():
             base = os.path.join(work, p)
             pix = src[i].get_pixmap(dpi=DPI, colorspace=pymupdf.csGRAY)
             img = clean(pix, heads.get('ink', .74))
+            turn = heads.get('sideways', {}).get(p, 0)     # degrees clockwise to read the print
+            if turn:
+                img = img.rotate(-turn, expand=True)
             img.save(base + '.png', dpi=(DPI, DPI))
             best = None
             for psm in '3', '4':                # 4: if a table was taken for a picture
@@ -258,6 +271,8 @@ def main():
             for kind, text in best[2]:
                 print(f'p. {p}: {kind}: {text}')
             doc.insert_pdf(best[1])
+            if turn:                    # shown as printed, read upright
+                doc[-1].set_rotation((360 - turn) % 360)
     nums = [int(p) if p.isdigit() else p for p in pages]
     doc.set_page_labels([{'startpage': i, 'prefix': '', 'style': 'D', 'firstpagenum': n} if isinstance(n, int) and n
                          else {'startpage': i, 'prefix': n or 'Title', 'style': ''}
@@ -269,7 +284,7 @@ def main():
         level = min(lvl, level + 1)
         rows.append([level, t, pos[p]])
     doc.set_toc(rows)
-    m = re.match(r'(.*?) \(\d{4}\) — (.*)', title)
+    m = re.match(r'(.*?) \(\d{4}[^)]*\) — (.*)', title)
     doc.set_metadata({'title': m[2], 'author': m[1]})
     out = os.path.join(paper, 'transcribed.pdf')
     doc.save(out, deflate=True, garbage=4)

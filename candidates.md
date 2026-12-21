@@ -8,7 +8,10 @@ The eight works of the first shortlist are all in the collection now, and three 
 
 | Work | EU | US |
 |---|---|---|
+| Bryan & Harter 1897, 1899 (Harter d. 1907, Bryan d. 1955), Swift 1910 (d. 1932), Thurstone 1918, 1919 (d. 1955) | free (70 years after the last death ran out at the end of 2025) | public domain (before 1931) |
 | Lipmann 1919, 1928 (d. 1933) | free | free |
+| Lahy 1930, 1933 (d. 1943), with Weinberg 1930 (dates unknown) | Lahy free in France since 2014, unless the wartime extensions apply *(not checked)* | 1930: public domain since 2026; 1933: protected to the end of 2028 *(inference)* |
+| S. K. 1938 (probably Suzanne Korngold-Pacaud, d. 1988) | protected in France to the end of 2058 *(inference)*; hosted on the owner's decision | protected to the end of 2033 *(inference)* |
 | Klutke 1923 (no dates found) | protected if he lived past 1955 | free |
 | Biegel 1931 (d. 1943) | free | free from 1 January 2027 *(inference)* |
 | Biegel 1932 | free | protected until the end of 2027 *(inference)* |
@@ -18,6 +21,7 @@ The eight works of the first shortlist are all in the collection now, and three 
 | Wolfle 1946 | free *(inference)* | public domain *(inference)* |
 | Reed & Zinszer 1943 | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
 | Morsh, Stannard & Graham 1948 (Canadian; no death dates found) | free if expired in Canada | **probably protected until the end of 2043** *(inference)*; hosted on the owner's decision |
+| Morsh & Stannard 1947 (I–IV), 1948 (VI) | as for part V | **probably protected until the end of 2042 (I–IV) and 2043 (VI)** *(inference)*; hosted on the owner's decision |
 | Westerman & Ramsey 1990 (written by Army Research Institute staff) | free *(inference)* | public domain, US government work |
 | Keller & Taubman 1943, Keller & Schoenfeld 1944 (Keller d. 1996, Schoenfeld d. 1996) | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
 | Keller 1945; Keller, Christo & Schoenfeld 1946 | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
@@ -33,21 +37,6 @@ The eight works of the first shortlist are all in the collection now, and three 
 
 ## Best candidates left
 
-### Keller and others, "Studies in International Morse Code", II to V
-
-*Journal of Applied Psychology*; part I is in [`1943-keller/`](1943-keller/summary.md). All scans are free on archive.org, and the rights are as for part I.
-
-| Part | Subject | Reference |
-|---|---|---|
-| II, Keller & Taubman | errors | [27 (1943), no. 6, from about p. 504](https://archive.org/details/sim_journal-of-applied-psychology_1943-12_27_6) |
-| III, Keller & Schoenfeld | efficiency of the code | [28 (1944), no. 3, from about p. 254](https://archive.org/details/sim_journal-of-applied-psychology_1944-06_28_3) |
-| 4, Keller | second-level training | [29 (1945), no. 2, from about p. 161](https://archive.org/details/sim_journal-of-applied-psychology_1945-04_29_2) |
-| V, Keller, Christo & Schoenfeld | phonetic equivalents | [30 (1946), no. 3, from about p. 265](https://archive.org/details/sim_journal-of-applied-psychology_1946-06_30_3) |
-
-### Seward 1943
-
-John P. Seward, "An Experimental Comparison of Code-Learning Methods", *Journal of Experimental Psychology* 33 (1943), no. 2, pp. 115–129, [free scan](https://archive.org/details/sim_journal-of-experimental-psychology-general_1943-08_33_2). Cites Koch and Peak; finds Keller's method no better than studying printed dots and dashes, but with flashing lights, not sound. The same issue has Spragg on character difficulty and Reed and Zinszer on plateaus (no prolonged ones in 43 students).
-
 ### Biegel and de Quay 1930 (link, do not host)
 
 R. A. Biegel and J. E. de Quay, "La sélection des opérateurs radiotélégraphistes", *Revue de la science du travail* 2 (1930), no. 2, pp. 186–196: an earlier French account of the test in [`1931-biegel/`](1931-biegel/summary.md). [Free at the Cnum](https://cnum.cnam.fr/pgi/redir.php?ident=GLP174.6) ([PDF](https://cnum.cnam.fr/PDF/cnum_GLP174.6.pdf), PDF pages 18–28). US: free. **EU: protected until the end of 2055**, because [de Quay](https://www.wikidata.org/wiki/Q781813), later Dutch prime minister, died in 1985.
@@ -60,14 +49,9 @@ R. A. Biegel and J. E. de Quay, "La sélection des opérateurs radiotélégraphi
 
 *Instructions for Learning International Morse Characters*, War Department, 2 June 1943, 84-page PDF, [govinfo](https://www.govinfo.gov/content/pkg/GOVPUB-W-824b48e17943859ed2af2b45952379df/pdf/GOVPUB-W-824b48e17943859ed2af2b45952379df.pdf) or [archive.org](https://archive.org/details/Tm11-459). US government work, free. Below 20 words a minute it stretches only the gaps, not the characters, which is Lipmann's and Biegel's rule. Later editions with the code-voice method: [1957](https://archive.org/details/Tm11-4591957), [1968](https://archive.org/details/us-army-11-459).
 
-### Bryan and Harter, 1897 and 1899
-
-- "Studies in the Physiology and Psychology of the Telegraphic Language", *Psychological Review* 4 (1897), pp. 27–53, [scan](https://www.gwern.net/doc/psychology/spaced-repetition/1897-bryan.pdf)
-- "Studies on the Telegraphic Language. The Acquisition of a Hierarchy of Habits", *Psychological Review* 6 (1899), pp. 345–375, [scan](https://www.gwern.net/doc/psychology/spaced-repetition/1899-william.pdf)
-
-Where the learning plateau and the idea of growing units (letters, words, phrases) come from. They cover American landline Morse, not the international code. US: free. EU: [Bryan](https://www.wikidata.org/wiki/Q8014727) died in 1955, so free since January 2026 on his side; Harter's dates not found. Already in English and easy to get, so a transcription adds little.
-
 ### More studies, found on 21 December 2026
+
+Added since: Spragg 1943, Swift 1910, Thurstone 1918 and 1919, and the rest of the Keller and Morsh series.
 
 A second search, for practical studies of learning Morse. None compares Koch with Farnsworth, tests two tones, or compares short daily sessions with long ones.
 
@@ -80,6 +64,8 @@ A second search, for practical studies of learning Morse. None compares Koch wit
 - **Not found online:** L. J. West, *Review of Research on Morse Code Learning*, AFPTRC-TN-55-52, 1955 (probably the best guide to postwar Air Force work); Goffard 1958 and 1960 (HumRRO); Rulon & Brooks 1960, "A comparison of two methods of teaching Morse code" (Navy); Allan 1958, *Brit. J. Psych.* 49, pp. 59–64. DTIC's own site was down during the search.
 
 ### Other languages, searched on 21 December 2026
+
+Added since: S. K. 1938, Awaji & Yoshida 1936, Lahy 1930–33 and Vader 1949 (see the table above).
 
 No study in another language was found that tests a teaching method on learners. What there is:
 
