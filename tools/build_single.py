@@ -69,6 +69,14 @@ PAPERS = {
               'Verzögerung keine Zeichen 0,34 Intervall 0,14 Anzahl Zeichen 125'],
         151: ['Jahrg. 7, Nr. 5 Bücherschau 151']}),
     '1935-biegel': ('fra', {'left': '%d', 'right': '%d', 'first': ['220']}),
+    '1948-morsh': ('eng', {
+        'left': '%d JOSEPH E. MORSH, A. F. B. STANNARD AND C. R. GRAHAM [Vol. 2, No. 1',
+        'right': '1948] STUDIES IN INTERNATIONAL MORSE CODE %d', 'first': ['42']}),
+    '1943-reed': ('eng', {
+        'left': '%d HOMER B. REED AND HARVEY A. ZINSZER', 'right': 'THE OCCURRENCE OF PLATEAUS IN TELEGRAPHY %d',
+        'first': ['130']}),
+    '1990-westerman': ('eng', {'first': [], **{p: [str(p)] for p in (
+        'i', 'iii', 'v', 1, 2, 3, 4, 5, 7, 'A-1', 'A-2', 'B-1', 'C-1')}}),
     '1946-wolfle': ('eng', {
         'left': '%d TRAINING RADIO OPERATORS', 'right': 'TRAINING MEN TO RECEIVE INTERNATIONAL MORSE CODE %d',
         'first': ['Office of Scientific Research and Development, National Defense Research Committee, Applied Psychology Panel'],
@@ -116,7 +124,7 @@ def load(md, heads):
     title = plain(md.split('\n', 1)[0])
     md = md[md.index('\n---\n') + 5:]
     md = re.sub(r'\\([.*])', r'\1', md).replace('&emsp;', ' ')
-    md = re.sub(r'^(#+ .*?) (\[\[p\.\d+ \| pdf p\.\d+\]\])$', r'\2\n\1', md, flags=re.M)
+    md = re.sub(r'^(#+ .*?) (\[\[[^|\]]+ \| pdf p\.\d+\]\])$', r'\2\n\1', md, flags=re.M)
     notes = {}
 
     def note(m):
@@ -124,15 +132,22 @@ def load(md, heads):
             notes.setdefault(m[1], []).append(plain(line))
         return ''
     md = re.sub(r'^> \*\*(?:Fußnoten?|Footnotes?) \((?:S|p)\. (\d+)\):\*\*\n(?:>.*\n?)*', note, md, flags=re.M)
-    pieces = re.split(r'\[\[p\.(\d+) \| pdf p\.\d+\]\]', md)
+    # pages are numbered, or labelled (p.iii, p.A-1, cover) in reports
+    pieces = re.split(r'\[\[(?:p\.)?([^|\]]+?) \| pdf p\.\d+\]\]', md)
     out, toc, prev = {}, [], ''
     for p, t in zip(pieces[1::2], pieces[2::2]):
-        n, tables = int(p), []
-        floats = list(heads.get(n) or ([] if out else heads['first']) or [heads['right' if n % 2 else 'left'] % n])
-        for m in re.finditer(r'^> \*\[(Fig\. \d+\.)\]\* (.*?) — \*\[.*$', t, re.M):
+        n, tables = int(p) if p.isdigit() else None, []
+        side = 'right' if n and n % 2 else 'left'
+        floats = list(heads.get(n if n is not None else p) or ([] if out else heads['first'])
+                      or ([heads[side] % n] if n and side in heads else []))
+        # figures, and other pictures described in brackets: the printed words are floats
+        for m in re.finditer(r'^> \*\[([^\]]*)\]\* ?(.*?)(?: — \*\[.*)?$', t, re.M):
             caption, _, labels = re.sub('(Beschriftung|Labels): ', '\0', m[2]).partition('\0')
-            floats += [plain(m[1] + ' ' + caption)] + [plain(x) for x in labels.split(' · ') if x]
-        t = re.sub(r'^> \*\[Fig\..*$|^!\[.*$', '', t, flags=re.M)
+            lead = m[1] + ' ' if re.match(r'Fig(\.|ure) [\w-]+\.$', m[1]) else ''
+            floats += [plain(lead + caption)] + [plain(x) for x in re.split(' · |, … ', labels) if x]
+            if not labels:
+                floats += [plain(x) for x in caption.split(' · ')]
+        t = re.sub(r'^> \*\[.*$|^!\[.*$|^\*\[.*\]\*$', '', t, flags=re.M)
 
         def table(m):
             rows = re.findall(r'^\|(.*)\|$', m[2], re.M)
@@ -146,7 +161,7 @@ def load(md, heads):
         toc += [(len(m[1]) - 1, plain(m[2]).rstrip('¹²³'), p) for m in re.finditer(r'^(##+) (.*)$', t, re.M)]
         body = plain(t)
         out[p] = ((prev + ' ' + body).strip(), floats + tables + notes.get(p, []), tables + notes.get(p, []))
-        prev = body.split()[-1]
+        prev = body.split()[-1] if body.split() else prev
     return title, out, toc
 
 
@@ -181,7 +196,7 @@ def main():
                 one, log = pymupdf.open('pdf', open(base + '.pdf', 'rb').read()), []
                 new = textlayer.rewrite(one[0].read_contents().decode('latin1'), open(base + '.tsv').read(),
                                         p, entry, img, log, DPI,
-                                        2 if os.path.basename(paper) in TWO_COLUMNS and int(p) else 1,
+                                        2 if os.path.basename(paper) in TWO_COLUMNS and p.strip('0') else 1,
                                         rescue=True)
                 one.update_stream(one[0].get_contents()[0], new.encode('latin1'))
                 lost = len(missing(entry, pymupdf.open('pdf', one.tobytes())[0].get_text()))
@@ -193,10 +208,11 @@ def main():
             for kind, text in best[2]:
                 print(f'p. {p}: {kind}: {text}')
             doc.insert_pdf(best[1])
-    nums = [int(p) for p in pages]
-    doc.set_page_labels([{'startpage': i, 'prefix': '', 'style': 'D', 'firstpagenum': n} if n else
-                         {'startpage': i, 'prefix': 'Title', 'style': ''}
-                         for i, n in enumerate(nums) if not i or n != nums[i - 1] + 1 or not n])
+    nums = [int(p) if p.isdigit() else p for p in pages]
+    doc.set_page_labels([{'startpage': i, 'prefix': '', 'style': 'D', 'firstpagenum': n} if isinstance(n, int) and n
+                         else {'startpage': i, 'prefix': n or 'Title', 'style': ''}
+                         for i, n in enumerate(nums)
+                         if not i or not isinstance(n, int) or not n or nums[i - 1] != n - 1])
     pos = {p: i + 1 for i, p in enumerate(pages)}
     doc.set_toc([[lvl, t, pos[p]] for lvl, t, p in toc])
     m = re.match(r'(.*?) \(\d{4}\) — (.*)', title)

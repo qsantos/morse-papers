@@ -2,7 +2,7 @@
 
 ## Source
 
-`original.pdf` is the scan that has circulated online since 2008: 37 spreads of the offprint from *Zeitschrift für angewandte Psychologie und Charakterkunde*, vol. 50, nos. 1 and 2 (1936), pp. 1–70, with the dissertation's title page and an unnumbered page for the curriculum vitae (counted here as p. 71). No better scan was found, and no printed copy was on sale in December 2026 on ZVAB, AbeBooks or Booklooker.
+`original.pdf` is the scan that has circulated online since 2008, an unchanged copy of [`KochDissertation.pdf`](https://archive.org/download/morse-code-teaching-research/KochDissertation.pdf) in the archive.org collection "morse-code-teaching-research": 37 spreads of the offprint from *Zeitschrift für angewandte Psychologie und Charakterkunde*, vol. 50, nos. 1 and 2 (1936), pp. 1–70, with the dissertation's title page and an unnumbered page for the curriculum vitae (counted here as p. 71). No better scan was found, and no printed copy was on sale in December 2026 on ZVAB, AbeBooks or Booklooker.
 
 ## Files
 

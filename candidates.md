@@ -4,7 +4,7 @@ Survey of 20 December 2026. Every URL below was opened on that date unless the e
 
 ## Added so far, and their rights
 
-The eight works of the first shortlist are all in the collection now. With Lipmann 1919, Klutke, and Biegel 1931 and 1932, it holds everything on Morse in Koch's bibliography.
+The eight works of the first shortlist are all in the collection now, and three found later: Reed & Zinszer 1943, Morsh and others 1948, and Westerman & Ramsey 1990. With Lipmann 1919, Klutke, and Biegel 1931 and 1932, it holds everything on Morse in Koch's bibliography.
 
 | Work | EU | US |
 |---|---|---|
@@ -16,6 +16,9 @@ The eight works of the first shortlist are all in the collection now. With Lipma
 | Koch 1936 (no date of death; [GND 138617473](https://d-nb.info/gnd/138617473) gives only his birth) | unknown | unknown |
 | Peak 1942, Taylor 1943, Keller 1943 | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
 | Wolfle 1946 | free *(inference)* | public domain *(inference)* |
+| Reed & Zinszer 1943 | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
+| Morsh, Stannard & Graham 1948 (Canadian; no death dates found) | free if expired in Canada | **probably protected until the end of 2043** *(inference)*; hosted on the owner's decision |
+| Westerman & Ramsey 1990 (written by Army Research Institute staff) | free *(inference)* | public domain, US government work |
 
 ## The rules used
 
@@ -59,10 +62,22 @@ R. A. Biegel and J. E. de Quay, "La sélection des opérateurs radiotélégraphi
 
 Where the learning plateau and the idea of growing units (letters, words, phrases) come from. They cover American landline Morse, not the international code. US: free. EU: [Bryan](https://www.wikidata.org/wiki/Q8014727) died in 1955, so free since January 2026 on his side; Harter's dates not found. Already in English and easy to get, so a transcription adds little.
 
+### More studies, found on 21 December 2026
+
+A second search, for practical studies of learning Morse. None compares Koch with Farnsworth, tests two tones, or compares short daily sessions with long ones.
+
+- **Keller 1945** (part 4 of the series above): college classes of 40 and 56, 50 minutes a day; hours to reach 5, 7, 10 and 12 wpm.
+- **Keller, Christo & Schoenfeld 1946** (part V): the names given to the characters made no difference (19 students against an earlier class).
+- **Clawson, Healy, Ericsson & Bourne 2001**, "Retention and transfer of Morse code reception skill by novices: Part-whole training", *J. Exp. Psych.: Applied* 7, pp. 129–142: 24 novices; starting with hard letters was a disadvantage. Protected (APA); abstract read only.
+- **Seim and others 2016**, "Passive haptic learning of Morse code", ISWC: 12 people, vibration, not hearing. Protected (ACM).
+- **US government reports on archive.org (DTIC), all free:** Knapp, Carter & Hagerdon 1990, Morse intercept operator performance ([ADA221554](https://archive.org/details/DTIC_ADA221554)); Knapp & Hagerdon 1990, how trainees use their time ([ADA229405](https://archive.org/details/DTIC_ADA229405)); Navy 1983, predicting failure in Morse training ([ADA132986](https://archive.org/details/DTIC_ADA132986)); Army 1962, the radio code aptitude test ([ADA079219](https://archive.org/details/DTIC_ADA079219)); Mew 1980, Navy signalmen, flashing light ([ADA090286](https://archive.org/details/DTIC_ADA090286)); Army 1992 and 1993 on copying, errors and models ([ADA257679](https://archive.org/details/DTIC_ADA257679), [ADA264868](https://archive.org/details/DTIC_ADA264868), [ADA263554](https://archive.org/details/DTIC_ADA263554)).
+- **Abstracts only (ERIC):** Baldwin & Johnson 1967, a self-paced Air Force radio course, 16% less time; Goffard, Polden & Ward 1970, a revised Army radio operator course.
+- **Not found online:** L. J. West, *Review of Research on Morse Code Learning*, AFPTRC-TN-55-52, 1955 (probably the best guide to postwar Air Force work); Goffard 1958 and 1960 (HumRRO); Rulon & Brooks 1960, "A comparison of two methods of teaching Morse code" (Navy); Allan 1958, *Brit. J. Psych.* 49, pp. 59–64. DTIC's own site was down during the search.
+
 ## The existing reading list (`bibliography.md`)
 
 - **1943 entries:** Taylor (review), Keller I–III and Spragg are free to redistribute in the US; links to free scans are above. The list gives only paywalled pages. The *American Journal of Psychology* article is not free.
-- **The "???" at DTIC ADA222438** is D. A. Westerman and D. A. Ramsey, *Learning Morse Code Characters: A Replication of the Keller Method*, US Army Research Institute, Research Note 90-24, 1990. [Free scan](https://archive.org/details/DTIC_ADA222438), US government work. The most useful later item if the collection ever goes past 1946.
+- **The "???" at DTIC ADA222438** (now in [`1990-westerman/`](1990-westerman/summary.md)) is D. A. Westerman and D. A. Ramsey, *Learning Morse Code Characters: A Replication of the Keller Method*, US Army Research Institute, Research Note 90-24, 1990. [Free scan](https://archive.org/details/DTIC_ADA222438), US government work. The most useful later item if the collection ever goes past 1946.
 - **The "1936 ... in A. Angewandte Psychologie?" entry** is Koch himself, garbled by OCR.
 - **The other post-1946 articles** are in English and indexed by their publishers, so a reading list is the right place for them. I did not check them one by one.
 
@@ -74,7 +89,7 @@ Where the learning plateau and the idea of growing units (letters, words, phrase
 - **Rieffert 1922**, "Psychotechnik im Heere": passing mentions of operator tests. [Scan](https://archive.org/details/bericht-uber-den-kongress-fur-experimentelle-psychologie-7.1921-8.1923); free in the EU from 2027.
 - **Bernard Lahy 1935**, French, musical tests for operators, same [Prague volume](https://archive.org/details/comptesrenduspub00inte) as Biegel 1935, pp. 241 onwards: selection only, death date not found. It notes a critical period at 80–90 characters a minute.
 - **Swift 1910**, "Learning to Telegraph", and **Thurstone 1919**, on selecting telegraphers: short, English, free scans on archive.org.
-- **Morsh and others, "Studies in International Morse Code" I–VI**, *Canadian Journal of Psychology*, 1947–48: adapts Keller for the Canadian army; scans on archive.org, but Canadian works are probably still protected.
+- **Morsh and others, "Studies in International Morse Code" I–IV and VI**, *Canadian Journal of Psychology*, 1947–48: adapts Keller for the Canadian army; scans on archive.org. Part V is in [`1948-morsh/`](1948-morsh/summary.md); the others are probably protected in the US like it.
 - **Keller 1958**, "The Phantom Plateau", *J. Exp. Anal. Behav.* 1, pp. 1–13: argues the plateau is not real. Renewed, so protected; reference checked, text not opened.
 - **Albrecht 1925**, *Wie lernt man morsen?*, 2nd ed., [free scan](https://archive.org/details/AlbrechtWieLerntManMorsen): a typical German amateur's primer teaching by printed groups, the approach Koch attacks. Good illustration, no research; death date not found.
 - ***Le Morse. Étude sur la lecture au son***, 1947, [file on archive.org](https://archive.org/details/le-morse-etude-sur-la-lecture-au-son-fr-1947): French practical advice, retyped, author not found.

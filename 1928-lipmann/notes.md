@@ -7,7 +7,7 @@
 - The complete bound volume C/1 is dated **1931** in the catalogue of the Deutsche Nationalbibliothek, so citations with that year are possible. Some bibliographies give the pages wrongly as 555–564.
 - **The content is older than the year.** According to the *Anmerkung* on p. 553 the manuscript was finished at the end of 1920 and newer literature was not considered. At least the 1922 Rieffert footnote (p. 564) was added later.
 - **Not the text Koch cites.** Koch 1936 (pp. 60, 70) cites (under two slightly different titles) Lipmann's *Die psychische Eignung der Funkentelegraphisten*, Schriften zur Psychologie der Berufseignung und des Wirtschaftslebens, no. 9 (1919). Footnote 1 on p. 553 points to the same work.
-- **Scan:** `original.pdf` is an unchanged copy of the file `Lipmann.pdf`: 12 pages, one print page each, black and white. Its embedded text layer is poor OCR (umlauts mostly lost) and was not used as a source.
+- **Scan:** `original.pdf` is an unchanged copy of [`O._Lipmann_Eignungdprufungen_fur_Funker_pp_553__564.pdf`](https://archive.org/download/morse-code-teaching-research/O._Lipmann_Eignungdprufungen_fur_Funker_pp_553__564.pdf) in the archive.org collection "morse-code-teaching-research": 12 pages, one print page each, black and white. Its embedded text layer is poor OCR (umlauts mostly lost) and was not used as a source.
 
 ## Conventions
 
