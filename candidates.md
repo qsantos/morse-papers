@@ -22,6 +22,7 @@ The eight works of the first shortlist are all in the collection now, and three 
 | Keller 1945; Keller, Christo & Schoenfeld 1946 | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
 | Seward 1943 (d. 1985), Spragg 1943 | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
 | Vader 1949 (Dutch; no dates found; the issue says "Nadruk verboden") | unknown | unknown |
+| Awaji & Yoshida 1936 (Japanese; Awaji d. 1979, Yoshida unknown) | protected in Japan to at least 2049 *(inference)* | probably protected to 2031 *(inference)* |
 
 ## The rules used
 

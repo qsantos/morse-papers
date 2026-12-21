@@ -38,6 +38,10 @@ PAPERS = {
         'right': 'Eignungsprüfungen für Funker %d',
         'first': ['Abderhalden, Handbuch der biologischen Arbeitsmethoden. Abt. VI, Teil C/I. 37'],
         564: ['564 Otto Lipmann: Eignungsprüfungen für Funker']}),
+    '1936-awaji': ('jpn', {
+        'left': '%d 航 空 研 究 所 彙 報',
+        'right': 'モールス符號受信作業の勞働心理學的研究，並びに無線電信手訓練の新方法 %d',
+        'first': ['578 航 空 研 究 所 彙 報', 'This document is provided by JAXA.']}),
     '1942-peak': ('eng', {
         'right': 'AMERICAN PSYCHOLOGICAL ASSOCIATION %d', 'first': []}),
     '1943-taylor': ('eng', {
@@ -175,8 +179,12 @@ def load(md, heads):
     return title, out, toc
 
 
+CJK = '\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff'
+
+
 def words(s):
-    return re.findall(r'\w+', s)
+    """Words; in Japanese, which has no spaces, each kana or kanji counts as one."""
+    return re.findall(rf'[{CJK}]|[^\W{CJK}]+', s)
 
 
 def missing(entry, text):
