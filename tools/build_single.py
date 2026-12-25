@@ -114,9 +114,38 @@ PAPERS = {
         'left': '%d HOMER B. REED AND HARVEY A. ZINSZER', 'right': 'THE OCCURRENCE OF PLATEAUS IN TELEGRAPHY %d',
         'first': ['130']}),
     '1962-helme': ('eng', {'first': [], 'sideways': {'3': 90}, **{p: ['- %d -' % p] for p in range(2, 21)}}),
+    '1980-mew': ('eng', {'first': [], 'sideways': {'17': 90, '40': 90},
+                         'acknowledgments': ['TAEG Report No. 90'], 1: ['TAEG Report No. 90'],
+                         'distribution list': ['TAEG Report No. 90'],
+                         'DD 1473': ['SECURITY CLASSIFICATION OF THIS PAGE (When Data Entered)', 'Unclassified'],
+                         'DD 1473, reverse': ['SECURITY CLASSIFICATION OF THIS PAGE (When Data Entered)', 'Unclassified'],
+                         **{p: ['TAEG Report No. 90', str(p)] for p in range(2, 61)},
+                         **{p: ['TAEG Report No. 90', p] for p in ('5/6', '33/34', '41/42', '51/52', '57/58')}}),
+    # paragraph numbers in the running heads, by page
+    '1943-tm-11-459': ('eng', {'first': [], 'sideways': {str(p): 90 for p in (*range(42, 50), 57, 59)}, 1: ['1'], **{
+        p: ['SIGNAL CORPS' if p % 2 == 0 else 'LEARNING INTERNATIONAL MORSE CHARACTERS', *([r] if r else []), str(p),
+            *(['525112°—43——%d' % (p // 8 + 1)] if p % 8 == 1 and p > 1 else [])]
+        for p, r in [(p, {
+        2: '2-3', 3: '3-8', 4: '8-10', 5: '10-12', 6: '12', 7: '12-13', 8: '14', 9: '15-16', 10: '16', 11:
+        '17-18', 12: '18', 13: '18', 14: '18-19', 15: '19-20', 16: '20-22', 17: '22-23', 18: '23-24', 19:
+        '25', 20: '25', 21: '25-26', 22: '26-27', 23: '27-28', 24: '28', 25: '28', 26: '29', 27: '29', 28:
+        '29', 29: '29', 30: '29', 31: '29', 32: '29', 33: '29', 34: '29', 35: '29', 36: '29', 37: '29', 38: '29', 39:
+        '29', 40: '29', 41: '29', 42: '30', 43: '30-31', 44: '31', 45: '31', 46: '31-32', 47: '32', 48:
+        '32', 49: '32'
+        }.get(p)) for p in range(2, 75)]}}),
+    '1992-mullins': ('eng', {'first': [], 'sideways': {str(p): 90 for p in range(33, 46)}, **{p: [str(p)] for p in [
+        'i', 'ii', 'iii', 'v', 'vi', 'vii', 'viii', 'ix', *range(1, 46)]}}),
+    '1993-kern': ('eng', {'first': [], 'sideways': {str(p): 90 for p in (*range(26, 34), *range(35, 43))}, **{
+        p: [str(p)] for p in ['i', 'iii', *'v vi vii viii ix x xi xii xiii xiv'.split(), *range(1, 49),
+                              'A-1', 'A-2', 'A-3', 'A-4', 'B-1', 'C-1', 'C-2', 'C-3', 'C-4']}}),
     '1983-rankin': ('eng', {'first': [], 1: ['Technical Memorandum 83-6'],
                             'distribution list': ['Technical Memorandum 83-6'],
                             **{p: ['Technical Memorandum 83-6', str(p)] for p in range(3, 14)}}),
+    '1990-knapp-performance': ('eng', {'first': [], **{p: [str(p)] for p in [
+        'i', 'iii', 'v', 'vii', 'ix', 'x', 'xi', 'xii', *range(1, 50), 51, 52, 53, 'A-1', 'A-2', 'A-3', 'B-1', 'B-2',
+        *('C-%d' % n for n in range(1, 16)), 'D-1', 'D-2', 'E-1', 'E-2']}}),
+    '1990-knapp-time': ('eng', {'first': [], 'sideways': {k: 90 for k in ('2', '4', '9', '10', '15', '16', 'A-2')},
+                                **{p: [str(p)] for p in ['i', 'iii', 'iv', *range(1, 20), 'A-1', 'A-2', 'A-3', 'A-4']}}),
     '1990-westerman': ('eng', {'first': [], **{p: [str(p)] for p in (
         'i', 'iii', 'v', 1, 2, 3, 4, 5, 7, 'A-1', 'A-2', 'B-1', 'C-1')}}),
     '1943-seward': ('eng', {
@@ -182,7 +211,7 @@ def load(md, heads):
     [(level, title, page)]."""
     title = plain(md.split('\n', 1)[0])
     md = md[md.index('\n---\n') + 5:]
-    md = re.sub(r'\\([.*])', r'\1', md).replace('&emsp;', ' ')
+    md = re.sub(r'\\([.*_])', r'\1', md).replace('&emsp;', ' ').replace('<br>', ' ')
     md = re.sub(r'^(#+ .*?) (\[\[[^|\]]+ \| pdf p\.\d+\]\])$', r'\2\n\1', md, flags=re.M)
     notes = {}
 
@@ -248,7 +277,7 @@ def main():
     doc = pymupdf.open()
     with tempfile.TemporaryDirectory() as work:
         for i, (p, entry) in enumerate(pages.items()):
-            base = os.path.join(work, p)
+            base = os.path.join(work, str(i))   # labels may hold a slash
             pix = src[i].get_pixmap(dpi=DPI, colorspace=pymupdf.csGRAY)
             img = clean(pix, heads.get('ink', .74))
             turn = heads.get('sideways', {}).get(p, 0)     # degrees clockwise to read the print

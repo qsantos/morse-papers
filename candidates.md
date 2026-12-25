@@ -24,6 +24,9 @@ The eight works of the first shortlist are all in the collection now, and three 
 | Morsh & Stannard 1947 (I–IV), 1948 (VI) | as for part V | **probably protected until the end of 2042 (I–IV) and 2043 (VI)** *(inference)*; hosted on the owner's decision |
 | Helme & Dubuisson 1962, Rankin 1983 (US Army and Navy staff) | free *(inference)* | public domain, US government works |
 | Westerman & Ramsey 1990 (written by Army Research Institute staff) | free *(inference)* | public domain, US government work |
+| TM 11-459 1943 (War Department manual) | free *(inference)* | public domain, US government work |
+| Mew 1980, Knapp, Carter & Hagerdon 1990, Knapp & Hagerdon 1990, Kern 1993 (Navy and Army staff) | free *(inference)* | public domain, US government works |
+| Mullins 1992 (independent contractor, under an Army contract) | unknown | **uncertain**: a contractor's work need not be a US government work; the report says "Approved for public release"; hosted on the owner's decision |
 | Keller & Taubman 1943, Keller & Schoenfeld 1944 (Keller d. 1996, Schoenfeld d. 1996) | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
 | Keller 1945; Keller, Christo & Schoenfeld 1946 | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
 | Seward 1943 (d. 1985), Spragg 1943 | free, Germany perhaps excepted *(inference)* | free, not renewed *(inference)* |
@@ -46,9 +49,9 @@ R. A. Biegel and J. E. de Quay, "La sélection des opérateurs radiotélégraphi
 
 "The Learning of Radiotelegraphic Code", *American Journal of Psychology* 56 (1943), pp. 319–353, [JSTOR](https://www.jstor.org/stable/1417382) (the page did not load for me; terms not checked). The controlled test that found no advantage for fast characters. The journal was renewed, so US protection runs to the end of 2038 *(inference)*. The review in [`1943-taylor/`](1943-taylor/summary.md) gives its results.
 
-### TM 11-459 (link)
+### TM 11-459 (now in [`1943-tm-11-459/`](1943-tm-11-459/summary.md))
 
-*Instructions for Learning International Morse Characters*, War Department, 2 June 1943, 84-page PDF, [govinfo](https://www.govinfo.gov/content/pkg/GOVPUB-W-824b48e17943859ed2af2b45952379df/pdf/GOVPUB-W-824b48e17943859ed2af2b45952379df.pdf) or [archive.org](https://archive.org/details/Tm11-459). US government work, free. Below 20 words a minute it stretches only the gaps, not the characters, which is Lipmann's and Biegel's rule. Later editions with the code-voice method: [1957](https://archive.org/details/Tm11-4591957), [1968](https://archive.org/details/us-army-11-459).
+*Instructions for Learning International Morse Characters*, War Department, 2 June 1943, 84-page PDF, [govinfo](https://www.govinfo.gov/content/pkg/GOVPUB-W-824b48e17943859ed2af2b45952379df/pdf/GOVPUB-W-824b48e17943859ed2af2b45952379df.pdf) or [archive.org](https://archive.org/details/Tm11-459). US government work, free. Below 20 words a minute it stretches only the gaps, not the characters, which is Lipmann's and Biegel's rule. It already offers Keller's code-voice method as its "record method" (Section IV). Later editions: [1957](https://archive.org/details/Tm11-4591957), [1968](https://archive.org/details/us-army-11-459).
 
 ### More studies, found on 21 December 2026
 
@@ -60,7 +63,7 @@ A second search, for practical studies of learning Morse. None compares Koch wit
 - **Keller, Christo & Schoenfeld 1946** (part V): the names given to the characters made no difference (19 students against an earlier class).
 - **Clawson, Healy, Ericsson & Bourne 2001**, "Retention and transfer of Morse code reception skill by novices: Part-whole training", *J. Exp. Psych.: Applied* 7, pp. 129–142: 24 novices; starting with hard letters was a disadvantage. Protected (APA); abstract read only.
 - **Seim and others 2016**, "Passive haptic learning of Morse code", ISWC: 12 people, vibration, not hearing. Protected (ACM).
-- **US government reports on archive.org (DTIC), all free:** Knapp, Carter & Hagerdon 1990, Morse intercept operator performance ([ADA221554](https://archive.org/details/DTIC_ADA221554)); Knapp & Hagerdon 1990, how trainees use their time ([ADA229405](https://archive.org/details/DTIC_ADA229405)); Navy 1983, predicting failure in Morse training ([ADA132986](https://archive.org/details/DTIC_ADA132986)); Army 1962, the radio code aptitude test ([ADA079219](https://archive.org/details/DTIC_ADA079219)); Mew 1980, Navy signalmen, flashing light ([ADA090286](https://archive.org/details/DTIC_ADA090286)); Army 1992 and 1993 on copying, errors and models ([ADA257679](https://archive.org/details/DTIC_ADA257679), [ADA264868](https://archive.org/details/DTIC_ADA264868), [ADA263554](https://archive.org/details/DTIC_ADA263554)).
+- **US government reports on archive.org (DTIC), all free** (all in the collection now but ADA263554, Fisher & Townsend 1993, still to do): Knapp, Carter & Hagerdon 1990, Morse intercept operator performance ([ADA221554](https://archive.org/details/DTIC_ADA221554)); Knapp & Hagerdon 1990, how trainees use their time ([ADA229405](https://archive.org/details/DTIC_ADA229405)); Navy 1983, predicting failure in Morse training ([ADA132986](https://archive.org/details/DTIC_ADA132986)); Army 1962, the radio code aptitude test ([ADA079219](https://archive.org/details/DTIC_ADA079219)); Mew 1980, Navy signalmen, flashing light ([ADA090286](https://archive.org/details/DTIC_ADA090286)); Army 1992 and 1993 on copying, errors and models ([ADA257679](https://archive.org/details/DTIC_ADA257679), [ADA264868](https://archive.org/details/DTIC_ADA264868), [ADA263554](https://archive.org/details/DTIC_ADA263554)).
 - **Abstracts only (ERIC):** Baldwin & Johnson 1967, a self-paced Air Force radio course, 16% less time; Goffard, Polden & Ward 1970, a revised Army radio operator course.
 - **Not found online:** L. J. West, *Review of Research on Morse Code Learning*, AFPTRC-TN-55-52, 1955 (probably the best guide to postwar Air Force work); Goffard 1958 and 1960 (HumRRO); Rulon & Brooks 1960, "A comparison of two methods of teaching Morse code" (Navy); Allan 1958, *Brit. J. Psych.* 49, pp. 59–64. DTIC's own site was down during the search.
 
@@ -106,7 +109,7 @@ No study in another language was found that tests a teaching method on learners.
 - **Reviews of Koch's thesis in German**, or anything else by him. The searchable journal volumes on archive.org mostly stop in the 1920s, so this is weak evidence. Responses found: Peak, Taylor and Seward in the US, and two summaries abroad (see below).
 - **Postwar German or other European tests of Koch's method.** Two web searches and a few in archive.org's full text turned up nothing.
 - **The OSRD reports behind Wolfle 1946**, above all the final reports of Project N-107 (OSRD 4124, 1944) and SC-88 (OSRD 5379, 1945). Sold on microfilm in 1946 by the Commerce Department. No online scan found; HathiTrust blocked my searches, so check it by hand. The Library of Congress is said to hold a large OSRD collection (*second-hand*).
-- **TM 11-459, August 1945 edition**, the first with the code-voice method.
+- **TM 11-459, August 1945 edition.** The June 1943 edition (in the collection) already has the code-voice method; the 1945 one would show what changed after the war research.
 - **Tulloss**, *The Learning Curve*, Harvard thesis, 1918, on students of telegraphy and typewriting: catalogue entry only.
 - **J. M. Lahy's work for the French navy:** found since, see "Other languages" below.
 - **Russian, Chinese and Japanese training studies.** Searched on 21 December 2026 (see "Other languages" below). Soviet military-school literature and CNKI are mostly offline, so "not found" means little there. Fujimoto 1936 (Japanese, 2 operators sending with a silent key) was not found online.
