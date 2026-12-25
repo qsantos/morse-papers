@@ -138,6 +138,9 @@ PAPERS = {
     '1993-kern': ('eng', {'first': [], 'sideways': {str(p): 90 for p in (*range(26, 34), *range(35, 43))}, **{
         p: [str(p)] for p in ['i', 'iii', *'v vi vii viii ix x xi xii xiii xiv'.split(), *range(1, 49),
                               'A-1', 'A-2', 'A-3', 'A-4', 'B-1', 'C-1', 'C-2', 'C-3', 'C-4']}}),
+    '1993-fisher': ('eng', {'first': [], **{p: [str(p)] for p in [
+        'i', 'iii', 'v', 'vii', 'viii', 'ix', *range(1, 45), 'A-1', 'A-2', 'A-3',
+        *('B-%d' % n for n in range(1, 11)), *('C-%d' % n for n in range(1, 46))]}}),
     '1983-rankin': ('eng', {'first': [], 1: ['Technical Memorandum 83-6'],
                             'distribution list': ['Technical Memorandum 83-6'],
                             **{p: ['Technical Memorandum 83-6', str(p)] for p in range(3, 14)}}),
